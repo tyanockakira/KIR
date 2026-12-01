@@ -11,6 +11,12 @@ node_modules
 dist
 dist-ssr
 *.local
+/design-reference.png
+/design-reference-phase04.png
+/design-reference*.png
+/.codex-tmp/
+/.playwright/
+*.trace.zip
 
 # Editor directories and files
 .vscode/*

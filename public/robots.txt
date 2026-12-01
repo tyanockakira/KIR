@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+# Add the production sitemap URL after VITE_SITE_URL is configured.

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">KIR. — independent web developer</title>
+  <desc id="desc">Design and development of distinctive websites and digital systems.</desc>
+  <rect width="1200" height="630" fill="#F4F4F4"/>
+  <path d="M0 500 1200 240V630H0z" fill="#D4FA69"/>
+  <path d="M784 136c184-102 335-58 319 28-15 86-199 181-383 246-185 65-334 55-317-31 16-87 198-169 381-243Z" fill="none" stroke="#101010" stroke-width="2" opacity=".4"/>
+  <text x="74" y="126" fill="#101010" font-family="Arial, sans-serif" font-size="28" font-weight="700" letter-spacing="4">INDEPENDENT DIGITAL STUDIO</text>
+  <text x="70" y="388" fill="#101010" font-family="Arial, sans-serif" font-size="280" font-weight="800" letter-spacing="-25">KIR</text>
+  <circle cx="1004" cy="341" r="42" fill="#D4FA69" stroke="#101010" stroke-width="3"/>
+  <text x="74" y="564" fill="#101010" font-family="Arial, sans-serif" font-size="26" font-weight="600">Дизайн і розробка сайтів, що працюють.</text>
+</svg>

@@ -1,122 +1,136 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { ArrowUp } from 'lucide-react'
+import { LazyMotion, domAnimation, useReducedMotion } from 'motion/react'
+import * as m from 'motion/react-m'
+import { useLayoutEffect, useRef } from 'react'
+import { useTranslation } from 'react-i18next'
+import { BrowserRouter, Link, NavLink, Route, Routes, useLocation } from 'react-router-dom'
+import type { Location } from 'react-router-dom'
+import { Case, NotFound } from './Case'
+import { projects, sections, siteUrl } from './content'
+import { Home } from './Home'
+import { selectLanguage } from './i18n'
+import { AboutPage, ContactPage } from './Pages'
+import { WorkPage } from './ProjectGallery'
 
-function App() {
-  const [count, setCount] = useState(0)
+function setMeta(selector: string, content: string) {
+  document.querySelector<HTMLMetaElement>(selector)?.setAttribute('content', content)
+}
+
+function setOptionalMeta(selector: string, content: string) {
+  const element = document.querySelector(selector)
+  if (!element) return
+  const attribute = selector.startsWith('link') ? 'href' : 'content'
+  if (content) element.setAttribute(attribute, content)
+  else element.removeAttribute(attribute)
+}
+
+function SiteHeader() {
+  const { t, i18n } = useTranslation()
+
+  return (
+    <header id="top" tabIndex={-1} className="site-header">
+      <div className="frame header-layout">
+        <Link to="/" className="brand" aria-label={t('ui.home')}>KIR<span>.</span></Link>
+        <nav aria-label={t('ui.mainNav')}>
+          <NavLink to="/" end>{t('nav.home')}</NavLink>
+          {sections.map((section) => (
+            <NavLink key={section} to={`/${section}`}>{t(`nav.${section}`)}</NavLink>
+          ))}
+        </nav>
+        <div role="group" className="language-switch" aria-label={t('ui.language')}>
+          {([
+            { language: 'uk', label: 'UA', name: 'Українська' },
+            { language: 'en', label: 'EN', name: 'English' },
+          ] as const).map(({ language, label, name }) => (
+            <button key={language} type="button" lang={language} aria-label={name}
+              aria-pressed={i18n.resolvedLanguage === language} onClick={() => selectLanguage(language)}>
+              {label}
+            </button>
+          ))}
+        </div>
+      </div>
+    </header>
+  )
+}
+
+function Portfolio() {
+  const location = useLocation()
+  const { pathname, hash } = location
+  const { t, i18n } = useTranslation()
+  const reduced = useReducedMotion()
+  const previousLocation = useRef<Location | null>(null)
+  const main = useRef<HTMLElement>(null)
+  const path = pathname.replace(/\/$/, '') || '/'
+  const project = projects.find((item) => path === `/work/${item.slug}`)
+  const section = sections.find((item) => path === `/${item}`)
+
+  useLayoutEffect(() => {
+    document.documentElement.lang = i18n.resolvedLanguage ?? 'uk'
+    const metaKey = project ? `meta.projects.${project.slug}` : path === '/' ? 'meta.pages.home' : section ? `meta.pages.${section}` : 'meta.pages.home'
+    const title = t(`${metaKey}.title`)
+    const description = t(`${metaKey}.description`)
+    const canonical = siteUrl ? `${siteUrl}${path === '/' ? '/' : path}` : ''
+    document.title = title
+    setMeta('meta[name="description"]', description)
+    setMeta('meta[property="og:title"]', title)
+    setMeta('meta[property="og:description"]', description)
+    setMeta('meta[property="og:image"]', siteUrl ? `${siteUrl}/og-image.png` : '/og-image.png')
+    setMeta('meta[name="twitter:title"]', title)
+    setMeta('meta[name="twitter:description"]', description)
+    setMeta('meta[name="twitter:image"]', siteUrl ? `${siteUrl}/og-image.png` : '/og-image.png')
+    setOptionalMeta('meta[property="og:url"]', canonical)
+    setOptionalMeta('meta[name="twitter:url"]', canonical)
+    setOptionalMeta('link[rel="canonical"]', canonical)
+  }, [i18n.resolvedLanguage, path, project, section, t])
+
+  useLayoutEffect(() => {
+    const from = previousLocation.current
+    if (from === location) return
+    previousLocation.current = location
+    const target = hash ? document.getElementById(hash.slice(1)) : null
+    if (target) {
+      target.focus({ preventScroll: true })
+      target.scrollIntoView({ behavior: from?.pathname === pathname && !reduced ? 'smooth' : 'instant' })
+    } else if (!hash || from?.pathname !== pathname) {
+      window.scrollTo(0, 0)
+      if (from !== null) main.current?.focus({ preventScroll: true })
+    }
+  }, [location, pathname, hash, reduced])
 
   return (
     <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
+      <a href="#main-content" className="skip-link">{t('ui.skip')}</a>
+      <SiteHeader />
+      <LazyMotion features={domAnimation} strict>
+        <m.main
+          key={path}
+          id="main-content"
+          ref={main}
+          tabIndex={-1}
+          initial={reduced || path === '/' || (project && location.state?.preview) ? false : { opacity: .76 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: .27, ease: [.22, 1, .36, 1] }}
         >
-          Count is {count}
-        </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/work" element={<WorkPage />} />
+            <Route path="/about" element={<AboutPage />} />
+            <Route path="/contact" element={<ContactPage />} />
+            {projects.map((item) => (
+              <Route key={item.slug} path={`/work/${item.slug}`} element={<Case project={item} />} />
+            ))}
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </m.main>
+      </LazyMotion>
+      <footer className="frame footer-rail">
+        <Link to="/" className="brand" aria-label={t('ui.home')}>KIR<span>.</span></Link>
+        <Link to={`${pathname}#top`} className="inline-link">{t('ui.backToTop')} <ArrowUp aria-hidden="true" /></Link>
+      </footer>
     </>
   )
 }
 
-export default App
+export default function App() {
+  return <BrowserRouter><Portfolio /></BrowserRouter>
+}
