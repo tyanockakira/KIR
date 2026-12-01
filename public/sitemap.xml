@@ -1,3 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Configure VITE_SITE_URL and replace this empty release placeholder before launch. -->
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" />
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://kir-phi.vercel.app/</loc></url>
+  <url><loc>https://kir-phi.vercel.app/work</loc></url>
+  <url><loc>https://kir-phi.vercel.app/about</loc></url>
+  <url><loc>https://kir-phi.vercel.app/contact</loc></url>
+  <url><loc>https://kir-phi.vercel.app/work/premiumwash</loc></url>
+  <url><loc>https://kir-phi.vercel.app/work/black-bean</loc></url>
+  <url><loc>https://kir-phi.vercel.app/work/axis</loc></url>
+</urlset>

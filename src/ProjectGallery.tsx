@@ -80,7 +80,7 @@ function EditorialProject({ project, index }: { project: Project; index: number 
       </div>
       <div className="editorial-project-copy">
         <p className="eyebrow"><span className="slant-mark" aria-hidden="true" />{t(`${copy}.category`)}</p>
-        <h2>{project.name}<span className="accent-dot">.</span></h2>
+        <h2>{project.slug === 'premiumwash' ? <><span className="project-name-lock">PremiumWash</span>{' '}2.0</> : project.name}<span className="accent-dot">.</span></h2>
         <p className="editorial-description">{t(`${copy}.description`)}</p>
         <div className="editorial-meta">
           <div>

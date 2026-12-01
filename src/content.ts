@@ -40,7 +40,7 @@ export const contacts: Readonly<{ telegram?: string; github?: string }> = {
   github: 'https://github.com/tyanockakira',
 }
 
-export const siteUrl = (import.meta.env.VITE_SITE_URL ?? '').replace(/\/+$/, '')
+export const siteUrl = (import.meta.env.VITE_SITE_URL ?? 'https://kir-phi.vercel.app').replace(/\/+$/, '')
 
 export const sections = ['work', 'about', 'contact'] as const
 export const services = ['design', 'development', 'applications', 'support'] as const

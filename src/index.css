@@ -219,7 +219,7 @@ button { cursor: pointer; }
 .editorial-project--axis .editorial-mobile-frame { transform: rotate(4deg); }
 .editorial-mobile-frame img { display: block; width: 100%; height: auto; border-radius: inherit; }
 .editorial-project-copy { min-width: 0; max-width: 34rem; }
-.editorial-project-copy h2 { max-width: 100%; margin-block: .65rem .95rem; font-size: clamp(2.65rem, 5.25vw, 5.35rem); font-weight: 690; line-height: .9; letter-spacing: -.07em; overflow-wrap: anywhere; text-wrap: balance; }
+.editorial-project-copy h2 { max-width: 100%; margin-block: .65rem .95rem; font-size: clamp(2.65rem, 5.25vw, 5.35rem); font-weight: 690; line-height: .9; letter-spacing: -.07em; overflow-wrap: normal; word-break: normal; text-wrap: balance; }
 .editorial-description { max-width: 34ch; color: var(--muted); font-size: clamp(1rem, 1.55vw, 1.22rem); line-height: 1.48; }
 .editorial-meta { display: grid; gap: 1.3rem; margin-block: clamp(1.5rem, 3vw, 2.6rem); padding-block: 1rem; border-block: 1px solid var(--line); }
 .editorial-meta h3 { margin-block-end: .6rem; color: var(--muted); font-size: .7rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }

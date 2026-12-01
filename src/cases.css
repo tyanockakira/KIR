@@ -39,8 +39,10 @@
   font-weight: 690;
   line-height: .93;
   letter-spacing: -.073em;
-  overflow-wrap: anywhere;
+  overflow-wrap: normal;
+  word-break: normal;
 }
+.case-name-lock, .project-name-lock { white-space: nowrap; }
 .case-category { display: flex; align-items: baseline; gap: .7rem; font-size: .78rem; color: var(--case-muted); }
 .case-category span { color: var(--case-accent); }
 .case-lead { max-width: 33ch; font-size: clamp(1.06rem, 2.1vw, 1.75rem); line-height: 1.24; letter-spacing: -.036em; }

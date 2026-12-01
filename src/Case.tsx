@@ -29,7 +29,7 @@ export function Case({ project }: { project: Project }) {
       transition={{ duration: .36, ease: [.22, 1, .36, 1] }}
     >
       <p className="mono case-category"><span>{numberLabel(index)}</span> {category}</p>
-      <h1>{project.name}</h1>
+      <h1>{project.slug === 'premiumwash' ? <><span className="case-name-lock">PremiumWash</span>{' '}2.0</> : project.name}</h1>
       <p className="case-lead">{t(`${copy}.lead`)}</p>
       <a className="action-link case-live" href={project.url}>{t('ui.liveSite')}<ArrowUpRight aria-hidden="true" /></a>
     </m.header>
