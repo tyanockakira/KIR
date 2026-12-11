@@ -3,7 +3,6 @@
 
 :root {
   --paper: #f6f1eb;
-  --gallery: #f8f5ef;
   --ink: #111111;
   --muted: #625f59;
   --rule: #a6a29b;
@@ -71,74 +70,7 @@ button { cursor: pointer; }
 
 .slant-mark::before { content: ""; display: block; width: 4px; height: 100%; margin: auto; background: var(--dot); }
 
-.signature-hero {
-  position: relative;
-  display: grid;
-  isolation: isolate;
-  grid-template-rows: minmax(0, 1fr) auto;
-  min-block-size: calc(100vh - var(--header-height));
-  min-block-size: calc(100dvh - var(--header-height));
-  padding-block-end: clamp(1.15rem, 6dvh, 4.25rem);
-  overflow: clip;
-}
-
-.signature-layout { position: relative; z-index: 1; display: grid; align-self: center; gap: 1.2rem; padding-block: 1.2rem .75rem; }
-.signature-identity { min-width: 0; }
-.monogram { position: relative; width: 100%; margin-top: clamp(.85rem, 4.4vw, 4.9rem); }
-
-.monogram-type {
-  position: relative;
-  z-index: 1;
-  display: block;
-  width: min(84%, 25rem);
-  height: auto;
-}
-
-.monogram-dot { fill: var(--dot); }
-
-.signature-orbit {
-  position: absolute;
-  z-index: 0;
-  inset: 40% auto auto -7.4%;
-  width: 107%;
-  height: auto;
-  translate: 0 -50%;
-  color: #8c887f;
-  pointer-events: none;
-}
-
-.signature-orbit ellipse { stroke: currentColor; stroke-width: .82; vector-effect: non-scaling-stroke; }
-
-.signature-copy { position: relative; min-width: 0; padding-block-start: .9rem; border-top: 1px solid var(--rule); }
-.signature-copy h1 { font-size: clamp(1.95rem, 9.2vw, 4rem); font-weight: 690; line-height: .995; letter-spacing: -.061em; }
-.signature-copy h1 > span { display: block; }
-
-.signature-copy h1 > .brush-word {
-  position: relative;
-  isolation: isolate;
-  display: inline-block;
-  white-space: nowrap;
-  margin-block-start: .13em;
-}
-
-.brush-mark {
-  position: absolute;
-  z-index: -1;
-  inset: -.02em auto auto -.22em;
-  width: calc(100% + .54em);
-  height: 1.07em;
-  transform-origin: left center;
-  rotate: -2.6deg;
-  pointer-events: none;
-}
-
-.brush-mark path { fill: var(--acid); }
-.signature-copy > p { max-width: 34ch; margin-block-start: clamp(1rem, 2.75vw, 2.45rem); color: var(--muted); font-size: clamp(.94rem, 1.73vw, 1.43rem); line-height: 1.4; font-weight: 500; letter-spacing: -.018em; }
-
-.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .48rem clamp(.85rem, 3vw, 2.55rem); margin-block-start: clamp(1rem, 3.05vw, 2.75rem); }
-
-.action-link, .inline-link, .hero-work-link { display: inline-flex; width: fit-content; min-height: 2.75rem; align-items: center; gap: .48rem; font-size: .875rem; font-weight: 620; }
-.hero-actions :is(.action-link, .hero-work-link) { font-size: clamp(.78rem, 1.48vw, 1.15rem); letter-spacing: -.02em; }
+.action-link, .inline-link { display: inline-flex; width: fit-content; min-height: 2.75rem; align-items: center; gap: .48rem; font-size: .875rem; font-weight: 620; }
 .inline-link:hover { text-decoration: underline; text-underline-offset: .28em; }
 
 .action-link {
@@ -151,7 +83,6 @@ button { cursor: pointer; }
   transition: background-color .24s var(--ease), color .24s var(--ease);
 }
 
-.hero-actions .action-link { gap: .75rem; padding-inline: clamp(.68rem, 2.15vw, 1.85rem); }
 .action-link:is(:hover, :focus-visible) { color: var(--ink); background: var(--acid); }
 .action-link:focus-visible { outline-color: var(--ink); }
 
@@ -169,36 +100,6 @@ button { cursor: pointer; }
   transition: background-color .22s var(--ease), color .22s var(--ease);
 }
 
-.hero-work-link { gap: .55rem; }
-.hero-work-link .round-arrow { width: clamp(1.72rem, 2.7vw, 2.5rem); height: clamp(1.72rem, 2.7vw, 2.5rem); }
-.hero-work-link:is(:hover, :focus-visible) .round-arrow, .scroll-arrow:is(:hover, :focus-visible) { background: var(--acid); }
-
-.signature-bottom {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 40px minmax(0, 1fr);
-  align-items: center;
-  min-height: 3.1rem;
-}
-
-.signature-index { display: grid; gap: .62rem; width: min(74%, 14.35rem); color: var(--muted); font: clamp(.62rem, 1.02vw, .9rem) "Cascadia Mono", Consolas, monospace; }
-.signature-index div { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.28rem, .67vw, .6rem); }
-.signature-index i { height: 2px; background: var(--rule); }
-.signature-index i:first-child { background: var(--dot); }
-.scroll-arrow { grid-column: 2; justify-self: center; }
-
-.signature-cross { position: absolute; z-index: 0; display: none; width: 21px; height: 21px; color: #77736d; pointer-events: none; }
-.signature-cross::before, .signature-cross::after { content: ""; position: absolute; background: currentColor; }
-.signature-cross::before { inset: 50% 0 auto; height: 1px; }
-.signature-cross::after { inset: 0 auto 0 50%; width: 1px; }
-.signature-cross--center { top: clamp(3.5rem, 6vw, 5.4rem); left: 50.7%; }
-.signature-cross--right { top: 39%; right: max(.8rem, calc(var(--gutter) - 1.45rem)); }
-.signature-corner { position: absolute; z-index: 0; inset: auto -8.8rem -10.2rem auto; width: 14rem; aspect-ratio: 1; border-radius: 50%; background: #defa6f; pointer-events: none; }
-
-.projects-section { padding-block: clamp(3rem, 4.8vw, 5.2rem) clamp(3.5rem, 7vw, 6rem); background: var(--gallery); }
-.projects-preview { min-block-size: calc(100dvh - 4rem); }
-.work-page { min-height: calc(100dvh - var(--header-height) - 4rem); }
 .work-editorial { padding-block: clamp(2.8rem, 6vw, 6.6rem) clamp(4rem, 8vw, 8rem); background: var(--paper); }
 .work-editorial-header { display: grid; grid-template-columns: minmax(0, 1fr); gap: .72rem; max-width: 48rem; padding-block-end: clamp(2.5rem, 6vw, 5.8rem); }
 .work-editorial-header h1 { min-width: 0; max-width: 100%; font-size: clamp(3.5rem, 8vw, 7.25rem); font-weight: 690; line-height: .88; letter-spacing: -.075em; text-wrap: balance; }
@@ -230,77 +131,7 @@ button { cursor: pointer; }
 .editorial-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1.1rem 1.8rem; }
 .editorial-actions .action-link { min-height: 3rem; }
 .editorial-actions .inline-link { font-size: .92rem; }
-.projects-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .55rem 1rem; margin-block-end: clamp(1.35rem, 2.75vw, 2.65rem); }
-.projects-header :is(h1, h2) { margin-top: .5rem; font-size: clamp(2.85rem, 5.38vw, 5.25rem); font-weight: 695; line-height: .98; letter-spacing: -.055em; }
 .accent-dot { color: #91bd00; padding-left: .06em; }
-.projects-header .accent-dot { color: var(--dot); }
-.all-work { font-size: clamp(.84rem, 1.42vw, 1.09rem); gap: .65rem; margin-block-start: .7rem; }
-.project-cut { position: absolute; pointer-events: none; }
-.portfolio-grid { display: grid; gap: clamp(.9rem, 1.7vw, 1.55rem); }
-.portfolio-project { min-width: 0; }
-
-.portfolio-project--premiumwash { --card: #242424; --card-ink: #fff; --card-muted: #d9d5ce; --screen-border: #64615c; }
-.portfolio-project--black-bean { --card: #e9dfd2; --card-ink: var(--ink); --card-muted: #514a42; --screen-border: #d4c9ba; }
-.portfolio-project--axis { --card: #dedbd8; --card-ink: var(--ink); --card-muted: #514e4b; --screen-border: #cac6c3; }
-
-.portfolio-card {
-  position: relative;
-  isolation: isolate;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-rows: auto 1fr;
-  min-height: 100%;
-  gap: .82rem;
-  padding: clamp(2rem, 3.1vw, 3.1rem) clamp(.85rem, 1.6vw, 1.55rem) clamp(1.18rem, 2.1vw, 1.9rem);
-  border-radius: clamp(1.65rem, 2.9vw, 2.7rem);
-  color: var(--card-ink);
-}
-
-.portfolio-card::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  border-radius: inherit;
-  background: var(--card);
-  clip-path: url(#signature-card);
-  transition: transform .39s var(--ease);
-}
-
-.portfolio-screen {
-  position: relative;
-  min-width: 0;
-  aspect-ratio: 1.55;
-  overflow: clip;
-  border: 1px solid var(--screen-border);
-  border-radius: clamp(.9rem, 1.55vw, 1.36rem);
-  background: var(--card);
-  transform: skewX(-4deg) skewY(-4.3deg);
-  transform-origin: center;
-  transition: transform .39s var(--ease);
-}
-
-.portfolio-screen img { height: 100%; width: 100%; object-fit: cover; object-position: left top; pointer-events: none; }
-.portfolio-project--premiumwash .portfolio-screen img { object-position: 27% top; transform: scale(1.12); transform-origin: top left; }
-.portfolio-project--black-bean .portfolio-screen img { transform: scale(1.10); transform-origin: 20% top; }
-.portfolio-project--axis .portfolio-screen img { transform: scale(1.18); transform-origin: 13% top; }
-
-.portfolio-card-caption { display: flex; align-self: end; justify-content: space-between; align-items: center; gap: .48rem; padding-inline: .1rem .9rem; }
-.portfolio-card-caption h3 { font-size: clamp(.99rem, 1.72vw, 1.53rem); font-weight: 690; line-height: 1.17; letter-spacing: -.05em; }
-.project-number { margin-inline-end: .2em; font: 650 .82em "Cascadia Mono", Consolas, monospace; letter-spacing: -.045em; white-space: nowrap; }
-.project-number span { color: #759b00; }
-.portfolio-project--premiumwash .project-number { color: var(--dot); }
-.portfolio-project--premiumwash .project-number span { color: inherit; }
-.portfolio-card-caption p { margin-block-start: .28rem; color: var(--card-muted); font-size: clamp(.8rem, 1.25vw, 1.06rem); line-height: 1.24; }
-.portfolio-card-caption .round-arrow { width: clamp(2rem, 3vw, 2.7rem); height: clamp(2rem, 3vw, 2.7rem); }
-.portfolio-card:is(:hover, :focus-visible) .round-arrow { color: var(--ink); background: var(--acid); border-color: var(--ink); }
-.portfolio-card:focus-visible { outline-color: var(--ink); }
-
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .portfolio-card:is(:hover, :focus-visible) .portfolio-screen { transform: translateY(-4px) skewX(-2deg) skewY(-2.1deg); }
-  .portfolio-card:is(:hover, :focus-visible)::before { transform: translateY(-2px); }
-}
-
 .missing-page h1 { font-size: clamp(2.65rem, 7.15vw, 7.55rem); font-weight: 690; line-height: .95; letter-spacing: -.055em; overflow-wrap: anywhere; }
 
 .identity-page { display: grid; gap: clamp(2.8rem, 6.3vw, 6rem); padding-block: clamp(2.3rem, 5vw, 5rem) clamp(1.8rem, 4.6vw, 4rem); }
@@ -440,40 +271,6 @@ button { cursor: pointer; }
   .header-layout { grid-template-columns: 1fr auto 1fr; grid-template-rows: auto; }
   .header-layout nav { grid-area: 1 / 2; justify-content: center; gap: clamp(1.3rem, 3.82vw, 3.8rem); }
   .language-switch { grid-area: 1 / 3; }
-
-  .signature-layout {
-    grid-template-columns: minmax(0, 1.065fr) minmax(0, .935fr);
-    align-items: center;
-    gap: 0;
-    padding-block: 0;
-    transform: translateY(-.55rem);
-  }
-
-  .signature-identity { transform: translateY(-1.5rem); }
-  .monogram { margin-top: clamp(2.9rem, 5.6vw, 5.3rem); }
-  .monogram-type { width: min(92.4%, 45.4rem); }
-  .signature-orbit { inset-block-start: 52%; inset-inline-start: -12.1%; width: 107.5%; }
-
-  .signature-copy { padding-block-start: 0; padding-inline-start: clamp(1.4rem, 2.75vw, 2.8rem); border-top: 0; }
-  .signature-copy::before { content: ""; position: absolute; inset: 1rem auto .65rem 0; width: 1px; background: var(--rule); }
-  .signature-copy h1 { font-size: clamp(2.55rem, 4.67vw, 4.8rem); line-height: 1.055; }
-  .signature-copy h1 > .brush-word { margin-block-start: .04em; font-size: 1.085em; }
-  .signature-copy > p { max-width: 37ch; }
-  .hero-actions { column-gap: clamp(.78rem, 2.55vw, 2.55rem); }
-  .hero-actions :is(.action-link, .hero-work-link) { font-size: clamp(.78rem, 1.39vw, 1.12rem); }
-  .hero-actions .action-link { gap: .65rem; padding-inline: clamp(.68rem, 1.95vw, 1.85rem); }
-  .signature-index { width: min(74%, 16.05vw, 14.35rem); transform: translateY(-1.9rem); }
-  .signature-cross { display: block; }
-  .signature-corner { inset: auto -21vw -28vw auto; width: clamp(28rem, 40vw, 44rem); }
-
-  .projects-header .slant-mark { margin-inline-start: .35rem; }
-  .portfolio-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: .48rem;
-    margin-inline: clamp(-1.35rem, -1.5vw, -.85rem);
-  }
-  .portfolio-card { min-height: clamp(18.9rem, 28vw, 26.45rem); }
-  .portfolio-screen { aspect-ratio: 1.54; }
 
   .work-editorial-header { grid-template-columns: minmax(0, 1fr) minmax(12rem, .58fr); column-gap: clamp(2rem, 6vw, 7rem); align-items: end; }
   .work-editorial-header .eyebrow { grid-column: 1 / -1; }

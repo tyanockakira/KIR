@@ -1,57 +1,10 @@
 import { ArrowUpRight } from 'lucide-react'
 import { useReducedMotion } from 'motion/react'
 import * as m from 'motion/react-m'
-import { useRef } from 'react'
-import type { MouseEvent } from 'react'
 import { useTranslation } from 'react-i18next'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { numberLabel, projects } from './content'
 import type { Project } from './content'
-import type { ProjectPreview } from './ProjectImage'
-
-function ProjectCard({ project, index, backTo }: { project: Project; index: number; backTo: '/#work' | '/work' }) {
-  const { t } = useTranslation()
-  const navigate = useNavigate()
-  const reduced = useReducedMotion()
-  const visual = useRef<HTMLDivElement>(null)
-  const image = useRef<HTMLImageElement>(null)
-  const to = `/work/${project.slug}`
-
-  function openCase(event: MouseEvent<HTMLAnchorElement>) {
-    if (reduced || event.defaultPrevented || event.button !== 0 ||
-      event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return
-    const bounds = visual.current?.getBoundingClientRect()
-    if (!bounds?.width || !bounds.height) return
-
-    const { x, y, width, height } = bounds
-    const preview: ProjectPreview = {
-      x, y, width, height,
-      desktopSource: image.current?.naturalWidth ? image.current.currentSrc : undefined,
-    }
-    event.preventDefault()
-    void navigate(to, { state: { backTo, preview } })
-  }
-
-  return (
-    <article className={`portfolio-project portfolio-project--${project.slug}`}>
-      <Link to={to} state={{ backTo }} className="portfolio-card" onClick={openCase}>
-        <div className="portfolio-screen" ref={visual}>
-          <img ref={image} src={project.image.small}
-            srcSet={`${project.image.small} 800w, ${project.image.large} 1600w`}
-            sizes="(min-width: 900px) 31vw, 90vw"
-            width={1600} height={960} alt="" loading="lazy" decoding="async" />
-        </div>
-        <div className="portfolio-card-caption">
-          <div>
-            <h3><span className="project-number">{numberLabel(index)} <span>/</span></span> {project.name}</h3>
-            <p>{t(`work.projects.${project.slug}.category`)}</p>
-          </div>
-          <span className="round-arrow"><ArrowUpRight aria-hidden="true" /></span>
-        </div>
-      </Link>
-    </article>
-  )
-}
 
 function EditorialProject({ project, index }: { project: Project; index: number }) {
   const { t } = useTranslation()
@@ -100,37 +53,6 @@ function EditorialProject({ project, index }: { project: Project; index: number 
         </div>
       </div>
     </m.article>
-  )
-}
-
-export function ProjectGallery({ preview = false }: { preview?: boolean }) {
-  const { t } = useTranslation()
-  const Heading = preview ? 'h2' : 'h1'
-  const id = preview ? 'work' : undefined
-
-  return (
-    <section id={id} tabIndex={preview ? -1 : undefined}
-      className={`projects-section ${preview ? 'projects-preview' : 'work-page'}`} aria-labelledby="projects-title">
-      <div className="frame">
-        <div className="projects-header">
-          <div>
-            <p className="eyebrow"><span className="slant-mark" aria-hidden="true" />{t(preview ? 'work.selected' : 'work.demoList')}</p>
-            <Heading id="projects-title">{t('work.title')}<span className="accent-dot">.</span></Heading>
-          </div>
-          {preview && <Link to="/work" className="inline-link all-work">{t('ui.allWork')} <ArrowUpRight aria-hidden="true" /></Link>}
-        </div>
-        <svg width="0" height="0" className="project-cut" aria-hidden="true">
-          <defs>
-            <clipPath id="signature-card" clipPathUnits="objectBoundingBox">
-              <path d="M.047 .199Q.057 .097 .163 .082L.882 .006Q1.008 -.006 .995 .109L.937 .879Q.928 1 .814 1H.103Q-.008 1 .006 .899Z" />
-            </clipPath>
-          </defs>
-        </svg>
-        <div className="portfolio-grid">
-          {projects.map((project, index) => <ProjectCard key={project.slug} project={project} index={index} backTo={preview ? '/#work' : '/work'} />)}
-        </div>
-      </div>
-    </section>
   )
 }
 

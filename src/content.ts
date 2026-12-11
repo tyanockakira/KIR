@@ -13,6 +13,7 @@ export const projects = [
     slug: 'premiumwash',
     name: 'PremiumWash 2.0',
     url: 'https://premium-car-washing.vercel.app/',
+    demoPath: 'booking',
     stack: ['React', 'JavaScript', 'Vite', 'React Router', 'Motion', 'Supabase'],
     image: { small: premiumwashSmall, large: premiumwashLarge, mobile: premiumwashMobile },
   },
